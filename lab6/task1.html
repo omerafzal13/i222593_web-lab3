@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Task 1</title>
+
+<!-- CSS -->
+<style>
+body { font-family: Arial; padding: 20px; }
+input { width: 100%; padding: 8px; margin-top: 5px; }
+.error { color: red; font-size: 12px; }
+.valid { border: 2px solid green; }
+.invalid { border: 2px solid red; }
+button { margin-top: 15px; padding: 10px; }
+</style>
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<label>Name</label>
+<input id="name">
+<div id="nameErr" class="error"></div>
+
+<label>Email</label>
+<input id="email">
+<div id="emailErr" class="error"></div>
+
+<label>Password</label>
+<input type="password" id="pass">
+<div id="passErr" class="error"></div>
+
+<label>Confirm Password</label>
+<input type="password" id="cpass">
+<div id="cpassErr" class="error"></div>
+
+<label>Age</label>
+<input id="age">
+<div id="ageErr" class="error"></div>
+
+<button id="submit" disabled>Submit</button>
+
+<!-- JavaScript -->
+<script>
+var inputs = document.querySelectorAll("input");
+
+inputs.forEach(function(i){
+  i.addEventListener("input", function(){
+
+    if(name.value.length >= 3){
+      name.className="valid"; nameErr.innerText="";
+    } else {
+      name.className="invalid"; nameErr.innerText="Min 3 characters";
+    }
+
+    if(email.value.includes("@") && email.value.includes(".")){
+      email.className="valid"; emailErr.innerText="";
+    } else {
+      email.className="invalid"; emailErr.innerText="Invalid email";
+    }
+
+    if(pass.value.length >= 6 && /\d/.test(pass.value)){
+      pass.className="valid"; passErr.innerText="";
+    } else {
+      pass.className="invalid"; passErr.innerText="6 chars + number";
+    }
+
+    if(cpass.value === pass.value && cpass.value !== ""){
+      cpass.className="valid"; cpassErr.innerText="";
+    } else {
+      cpass.className="invalid"; cpassErr.innerText="Does not match";
+    }
+
+    if(age.value >= 18 && age.value <= 60){
+      age.className="valid"; ageErr.innerText="";
+    } else {
+      age.className="invalid"; ageErr.innerText="18–60 only";
+    }
+
+    submit.disabled = document.querySelectorAll(".valid").length !== 5;
+  });
+});
+</script>
+
+</body>
+</html>

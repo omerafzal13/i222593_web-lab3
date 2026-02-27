@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Task 2</title>
+
+<style>
+body {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+  font-family: Arial;
+}
+.card {
+  width: 300px;
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 0 10px gray;
+  transition: 0.3s;
+}
+.card:hover { transform: scale(1.05); }
+img { width: 100px; border-radius: 50%; }
+#more { display: none; }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <img src="https://via.placeholder.com/100">
+  <h3>Ali Khan</h3>
+  <p>Reg No: 12345</p>
+  <p>Department: CS</p>
+
+  <div id="more">
+    <p>Hobbies: Reading</p>
+    <p>Skills: HTML, CSS</p>
+    <p>Email: ali@email.com</p>
+  </div>
+
+  <button id="btn">Show More</button>
+</div>
+
+<script>
+btn.onclick = function(){
+  if(more.style.display == "none"){
+    more.style.display = "block";
+    btn.innerText = "Show Less";
+  } else {
+    more.style.display = "none";
+    btn.innerText = "Show More";
+  }
+}
+</script>
+
+</body>
+</html>

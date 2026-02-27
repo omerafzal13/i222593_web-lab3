@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Task 3</title>
+
+<style>
+:root {
+  --bg: #f8f9fa;
+  --text: #000;
+  --nav: #fff;
+}
+.dark {
+  --bg: #222;
+  --text: #fff;
+  --nav: #333;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+nav {
+  display: flex;
+  padding: 10px;
+  background: var(--nav);
+}
+.links {
+  margin-left: auto;
+}
+.links a {
+  margin: 10px;
+  text-decoration: none;
+  color: var(--text);
+}
+#menu { display: none; cursor: pointer; }
+.hero { padding: 40px; text-align: center; }
+
+@media (max-width: 768px) {
+  .links { display: none; flex-direction: column; }
+  #menu { display: block; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <b>Brand</b>
+  <span id="menu">☰</span>
+  <div class="links" id="links">
+    <a>Home</a><a>About</a><a>Services</a><a>Contact</a>
+  </div>
+  <button id="theme">🌙</button>
+</nav>
+
+<div class="hero">
+  <h1>Hero Section</h1>
+  <p>Theme demo</p>
+</div>
+
+<script>
+menu.onclick = function(){
+  links.style.display = links.style.display == "flex" ? "none" : "flex";
+}
+
+theme.onclick = function(){
+  document.body.classList.toggle("dark");
+  localStorage.theme = document.body.className;
+}
+
+if(localStorage.theme){
+  document.body.className = localStorage.theme;
+}
+</script>
+
+</body>
+</html>
