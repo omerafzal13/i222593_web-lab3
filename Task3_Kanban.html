@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kanban</title>
+<style>
+.column{width:30%;min-height:200px;border:1px solid black;display:inline-block;vertical-align:top;padding:10px}
+.task{padding:5px;margin:5px;border:1px solid gray;cursor:move}
+</style>
+</head>
+
+<body>
+
+<input id="taskInput">
+<select id="priority">
+<option>low</option>
+<option>medium</option>
+<option>high</option>
+</select>
+
+<button onclick="add()">Add Task</button>
+
+<div class="column" ondrop="drop(event)" ondragover="allow(event)" id="todo">
+<h3>To Do</h3>
+</div>
+
+<div class="column" ondrop="drop(event)" ondragover="allow(event)" id="progress">
+<h3>In Progress</h3>
+</div>
+
+<div class="column" ondrop="drop(event)" ondragover="allow(event)" id="done">
+<h3>Done</h3>
+</div>
+
+<script>
+
+var id=0
+
+function add(){
+
+var text=document.getElementById("taskInput").value
+var p=document.getElementById("priority").value
+
+var div=document.createElement("div")
+div.className="task"
+div.innerText=text+" ("+p+")"
+div.id="t"+id++
+div.draggable=true
+
+if(p=="high") div.style.background="red"
+if(p=="medium") div.style.background="orange"
+if(p=="low") div.style.background="lightgreen"
+
+div.ondragstart=function(e){
+e.dataTransfer.setData("id",this.id)
+}
+
+document.getElementById("todo").appendChild(div)
+
+}
+
+function allow(e){
+e.preventDefault()
+}
+
+function drop(e){
+e.preventDefault()
+
+var id=e.dataTransfer.getData("id")
+e.target.appendChild(document.getElementById(id))
+}
+
+</script>
+
+</body>
+</html>

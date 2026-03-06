@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz</title>
+</head>
+
+<body>
+
+<h2>Quiz</h2>
+
+<div id="progress"></div>
+<h3 id="question"></h3>
+
+<div id="options"></div>
+
+<button onclick="next()">Next</button>
+
+<div id="result"></div>
+
+<script>
+
+var qIndex=0
+var answers=[]
+
+var quiz=[
+{q:"HTML stands for?",opts:["Hyper Text Markup Language","High Text Machine Language","Home Tool Markup"],correct:0},
+{q:"CSS used for?",opts:["Styling","Database","Server"],correct:0},
+{q:"JS is?",opts:["Programming Language","Database","Browser"],correct:0},
+{q:"DOM means?",opts:["Document Object Model","Data Object Model","Desktop Object"],correct:0},
+{q:"Array stores?",opts:["Multiple values","Single value","No value"],correct:0}
+]
+
+function show(){
+
+var q=quiz[qIndex]
+
+document.getElementById("question").innerText=q.q
+
+document.getElementById("progress").innerText="Question "+(qIndex+1)+" / "+quiz.length
+
+var html=""
+
+for(var i=0;i<q.opts.length;i++){
+html+="<button onclick='select("+i+")'>"+q.opts[i]+"</button><br>"
+}
+
+document.getElementById("options").innerHTML=html
+
+}
+
+function select(i){
+answers[qIndex]=i
+}
+
+function next(){
+
+qIndex++
+
+if(qIndex<quiz.length){
+show()
+}
+else{
+finish()
+}
+
+}
+
+function finish(){
+
+var table="<table border=1><tr><th>Question</th><th>Your</th><th>Correct</th></tr>"
+
+for(var i=0;i<quiz.length;i++){
+
+var correct=quiz[i].correct
+var user=answers[i]
+
+var color=(user==correct)?"green":"red"
+
+table+="<tr style='color:"+color+"'><td>"+quiz[i].q+"</td><td>"+quiz[i].opts[user]+"</td><td>"+quiz[i].opts[correct]+"</td></tr>"
+
+}
+
+table+="</table>"
+
+document.getElementById("result").innerHTML=table
+
+}
+
+show()
+
+</script>
+
+</body>
+</html>

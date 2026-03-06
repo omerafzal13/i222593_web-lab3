@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Image Gallery</title>
+<style>
+img{width:150px;height:100px;margin:5px;cursor:pointer}
+#modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000000aa;color:white;text-align:center}
+#modal img{width:400px}
+</style>
+</head>
+
+<body>
+
+<h2>Gallery</h2>
+
+<button onclick="filter('all')">All</button>
+<button onclick="filter('nature')">Nature</button>
+<button onclick="filter('animals')">Animals</button>
+<button onclick="filter('architecture')">Architecture</button>
+
+<div id="gallery"></div>
+
+<div id="modal" onclick="closeModal()">
+<h2 id="title"></h2>
+<img id="bigImg">
+<p id="desc"></p>
+</div>
+
+<script>
+
+var images=[
+{url:"https://picsum.photos/id/10/300/200",title:"Forest",cat:"nature",desc:"Nature image"},
+{url:"https://picsum.photos/id/20/300/200",title:"Dog",cat:"animals",desc:"Animal image"},
+{url:"https://picsum.photos/id/30/300/200",title:"Building",cat:"architecture",desc:"Architecture image"},
+{url:"https://picsum.photos/id/40/300/200",title:"Mountain",cat:"nature",desc:"Nature image"}
+]
+
+function load(cat){
+
+document.getElementById("gallery").innerHTML=""
+
+for(var i=0;i<images.length;i++){
+
+if(cat=="all" || images[i].cat==cat){
+
+var img=document.createElement("img")
+img.src=images[i].url
+img.dataset.index=i
+
+img.onclick=function(){
+var item=images[this.dataset.index]
+
+document.getElementById("modal").style.display="block"
+document.getElementById("bigImg").src=item.url
+document.getElementById("title").innerText=item.title
+document.getElementById("desc").innerText=item.desc
+}
+
+document.getElementById("gallery").appendChild(img)
+
+}
+
+}
+
+}
+
+function filter(cat){
+load(cat)
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none"
+}
+
+load("all")
+
+</script>
+
+</body>
+</html>

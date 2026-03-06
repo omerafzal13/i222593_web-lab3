@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input id="search" placeholder="Search" onkeyup="load()">
+
+<button onclick="sort()">Sort by Score</button>
+
+<table border="1" id="table"></table>
+
+<script>
+
+var students=[
+{name:"Ali",course:"DSA",score:80},
+{name:"Ali",course:"DB",score:60},
+{name:"Omer",course:"AI",score:40},
+{name:"Mustafa",course:"Web",score:75}
+]
+
+var asc=true
+
+function load(){
+
+var text=document.getElementById("search").value.toLowerCase()
+
+var table=document.getElementById("table")
+
+table.innerHTML="<tr><th>Name</th><th>Course</th><th>Score</th></tr>"
+
+for(var i=0;i<students.length;i++){
+
+if(students[i].name.toLowerCase().includes(text) || students[i].course.toLowerCase().includes(text)){
+
+var row=table.insertRow()
+
+if(students[i].score<50) row.style.background="red"
+
+row.insertCell().innerText=students[i].name
+row.insertCell().innerText=students[i].course
+row.insertCell().innerText=students[i].score
+
+}
+
+}
+
+}
+
+function sort(){
+
+students.sort(function(a,b){
+
+return asc ? a.score-b.score : b.score-a.score
+
+})
+
+asc=!asc
+
+load()
+
+}
+
+load()
+
+</script>
+
+</body>
+</html>

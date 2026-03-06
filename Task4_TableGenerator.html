@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+Rows <input id="rows">
+Cols <input id="cols">
+
+<button onclick="generate()">Generate</button>
+
+<div id="tableArea"></div>
+
+<script>
+
+function generate(){
+
+var r=document.getElementById("rows").value
+var c=document.getElementById("cols").value
+
+var table=document.createElement("table")
+table.border=1
+
+for(var i=0;i<r;i++){
+
+var row=table.insertRow()
+
+if(i%2==0) row.style.background="lightgray"
+
+for(var j=0;j<c;j++){
+
+var cell=row.insertCell()
+cell.innerText="("+i+","+j+")"
+
+cell.onmouseover=function(){
+this.style.background="yellow"
+}
+
+cell.onmouseout=function(){
+this.style.background=""
+}
+
+}
+
+}
+
+var area=document.getElementById("tableArea")
+area.innerHTML=""
+area.appendChild(table)
+
+}
+
+</script>
+
+</body>
+</html>
